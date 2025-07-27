@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To Do App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h2 class="login-title">To Do App</h2>
+    <div class="todo-container">
+        <form id="todoForm" class="todo-form">
+            <input class="custom-input todo-input" type="text" id="todoInput" placeholder="Enter a new task" required>
+            <button class="custom-btn todo-add-btn" type="submit">Add</button>
+        </form>
+        <ul id="todoList" class="todo-list">
+            <!-- To Do items will appear here -->
+        </ul>
+    </div>
+    <script>
+        const todoForm = document.getElementById('todoForm');
+        const todoInput = document.getElementById('todoInput');
+        const todoList = document.getElementById('todoList');
+
+        todoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const value = todoInput.value.trim();
+            if (value) {
+                const li = document.createElement('li');
+                li.className = "todo-list-item";
+                li.innerHTML = `
+                    <span>${value}</span>
+                    <button class="custom-btn todo-delete-btn" onclick="this.parentElement.remove()">Delete</button>
+                `;
+                todoList.appendChild(li);
+                todoInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
